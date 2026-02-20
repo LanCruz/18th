@@ -1,0 +1,65 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.container {
+    position: relative;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 200px;
+    background: #1e3a8a;
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: 0.6s ease;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 120px solid #2563eb;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 3;
+}
+
+.letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 400px;
+    max-height: 80vh;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.6s ease;
+    z-index: 10;
+}
+
+.container.open .envelope::before {
+    transform: rotateX(180deg);
+}
+
+.container.open + #letter {
+    transform: translate(-50%, -50%) scale(1); /* show letter */
+}
